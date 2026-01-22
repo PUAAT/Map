@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>靜宜至國安國小的搭車建議</title>
+    <style>
+        /* --- 視覺設定 --- */
+        :root {
+            --main-bg: #2c3e50;
+            --card-bg: #ffffff;
+            --primary: #0984e3; /* 榮總藍 */
+            --accent: #d63031;  /* 警示紅 */
+            --success: #00b894; /* 綠色 */
+            --bike: #f39c12;    /* YouBike橘 */
+            --text: #2d3436;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+            background-color: #555;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .poster {
+            width: 850px; /* A4 寬度適合截圖 */
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- 標題區 --- */
+        .header {
+            background: linear-gradient(135deg, #00cec9, #0984e3);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-bottom: 5px solid #00b894;
+        }
+
+        .header h1 { margin: 0; font-size: 36px; letter-spacing: 2px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .header p { margin: 10px 0 0; font-size: 18px; color: #dfe6e9; font-weight: bold; }
+
+        /* --- 核心邏輯圖 (Hub) --- */
+        .hub-section {
+            background-color: #f1f2f6;
+            padding: 20px 40px;
+            text-align: center;
+            border-bottom: 1px dashed #ccc;
+        }
+        .hub-title { font-size: 20px; color: var(--text); font-weight: bold; margin-bottom: 15px; }
+        
+        .hub-steps {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .step-box {
+            background: white; border: 2px solid var(--primary);
+            padding: 10px 20px; border-radius: 8px; font-weight: bold;
+            color: var(--primary); box-shadow: 0 4px 0 rgba(9, 132, 227, 0.2);
+        }
+        
+        .step-arrow { font-size: 24px; color: #b2bec3; }
+
+        .big-hub {
+            background: var(--primary); color: white; border: none;
+            font-size: 22px; padding: 15px 30px;
+        }
+
+        /* --- 方案列表 --- */
+        .content { padding: 30px 40px; background-color: #ffffff; flex-grow: 1; }
+
+        .method-card {
+            border: 1px solid #dfe6e9;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            padding: 0;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        
+        .method-card:hover { transform: translateY(-3px); }
+
+        /* 左側標籤 */
+        .card-left {
+            width: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .icon-large { font-size: 32px; margin-bottom: 8px; }
+        .method-name { font-size: 18px; font-weight: bold; }
+
+        /* 右側內容 */
+        .card-right {
+            flex-grow: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .instruction-title { font-size: 16px; font-weight: bold; color: #2d3436; margin-bottom: 8px; }
+        .instruction-detail { font-size: 14px; color: #636e72; line-height: 1.5; }
+        .tag-group { margin-top: 10px; }
+        .bus-tag { display: inline-block; background: #ecf0f1; border: 1px solid #b2bec3; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; color: #2d3436; margin-right: 5px; }
+
+        /* 顏色定義 */
+        .bg-transfer { background-color: #6c5ce7; } /* 轉乘公車 */
+        .bg-bike { background-color: var(--bike); } /* YouBike */
+        .bg-walk { background-color: #74b9ff; } /* 步行 */
+        .bg-direct { background-color: var(--success); } /* 直達 */
+
+        .highlight { color: var(--accent); font-weight: bold; }
+        
+        /* 特別針對 354 的分離區塊 */
+        .direct-section {
+            margin-top: 10px;
+            padding-top: 20px;
+            border-top: 2px dashed #b2bec3;
+        }
+        .direct-title { font-size: 16px; color: var(--success); font-weight: bold; margin-bottom: 15px; }
+
+        /* Footer */
+        .footer {
+            background-color: #f1f2f6;
+            color: #636e72;
+            text-align: center;
+            padding: 15px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster">
+        <div class="header">
+            <h1>營隊交通總指引</h1>
+            <p>公車建議下車點：臺中榮總 / 東海大學 站</p>
+        </div>
+
+        <div class="hub-section">
+            <div class="hub-title">交通模式 (SOP)</div>
+            <div class="hub-steps">
+                <div class="step-box">靜宜大學<br>(專用道)</div>
+                <div class="step-arrow">➜</div>
+                <div class="step-box">搭乘<br>300~310</div>
+                <div class="step-arrow">➜</div>
+                <div class="step-box big-hub">下車點：榮總/東海大學</div>
+                <div class="step-arrow">➜</div>
+                <div class="step-box" style="border-style: dashed; color:#666; border-color:#666;">選擇下方<br>3種方式</div>
+            </div>
+        </div>
+
+        <div class="content">
+            
+            <div class="method-card">
+                <div class="card-left bg-transfer">
+                    <div class="icon-large">🚌</div>
+                    <div class="method-name">原地轉乘<br>(最省力)</div>
+                </div>
+                <div class="card-right">
+                    <div class="instruction-title">步驟：下車後，走出專用道 ➜ 到路邊「慢車道」站牌</div>
+                    <div class="instruction-detail">
+                        在榮總/東海大學下車後，請走斑馬線到<b>榮總醫院這一側</b>的路邊站牌等車。<br>
+                        以下公車都會轉進去，幫你爬坡！
+                    </div>
+                    <div class="tag-group">
+                        <span class="bus-tag">45</span> <span class="bus-tag">69</span>
+                        <span class="bus-tag">75</span> <span class="bus-tag">79</span>
+                        <span class="bus-tag">98</span> <span class="bus-tag">220</span>
+                        <span class="bus-tag">354</span>
+                    </div>
+                    <div class="instruction-detail" style="margin-top:5px; color:var(--accent)">
+                        ⬇️ 下車站名：<b>國安社區 (宜寧中學)</b>
+                    </div>
+                </div>
+            </div>
+
+            <div class="method-card">
+                <div class="card-left bg-bike">
+                    <div class="icon-large">🚲</div>
+                    <div class="method-name">YouBike<br>(最快速)</div>
+                </div>
+                <div class="card-right">
+                    <div class="instruction-title">步驟：榮總站旁租車 ➜ 騎行 5 分鐘</div>
+                    <div class="instruction-detail">
+                        1. 在榮總站下車，旁邊人行道即有 YouBike 站點。<br>
+                        2. 沿著東大路往上騎，看到「國安一路」右轉。<br>
+                        3. <b>國安國小校門口</b>即有站點可還車。
+                    </div>
+                    <div class="instruction-detail" style="margin-top:5px;">
+                        ★ 優點：不用等轉乘公車，又比走路快很多。
+                    </div>
+                </div>
+            </div>
+
+            <div class="method-card">
+                <div class="card-left bg-walk">
+                    <div class="icon-large">🚶</div>
+                    <div class="method-name">步行前往<br>(保底)</div>
+                </div>
+                <div class="card-right">
+                    <div class="instruction-title">步驟：沿東大路散步 (約 15 分鐘)</div>
+                    <div class="instruction-detail">
+                        若不想等車也沒借 YouBike，可沿著「東大路」人行道往上走。<br>
+                        路程約 1.2 公里 (微上坡)，當運動暖身。
+                    </div>
+                    <div class="instruction-detail" style="margin-top:5px;">
+                        ⚠️ 提醒：請靠邊行走，注意車輛。
+                    </div>
+                </div>
+            </div>
+
+            <div class="direct-section">
+                <div class="direct-title">特殊方案：有沒有不用換車的？ (不想在榮總下車)</div>
+                <div class="method-card">
+                    <div class="card-left bg-direct">
+                        <div class="icon-large">🏆</div>
+                        <div class="method-name">354 直達<br>(VIP)</div>
+                    </div>
+                    <div class="card-right">
+                        <div class="instruction-title">條件：需配合時刻表，在靜宜「慢車道」搭車</div>
+                        <div class="instruction-detail">
+                            如果你剛好查到 <b>354路</b> 公車來了，請直接上車！<br>
+                            <span class="highlight">不用在榮總下車</span>，直接坐到「國安社區」站。<br>
+                            這是唯一的直達解法。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            ⚠️ 營隊夥伴請注意：若搭乘幹線公車 (300系列)，請務必統一在「榮總/東海大學」下車，避免迷路！
+        </div>
+    </div>
+
+</body>
+</html>
